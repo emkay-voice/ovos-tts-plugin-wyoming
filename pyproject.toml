@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-tts-plugin-wyoming"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "A voice from any Wyoming server, such as Home Assistant's Piper. Made for Emkay, works on any OpenVoiceOS"
 readme = "README.md"
 license = {text = "Apache-2.0"}

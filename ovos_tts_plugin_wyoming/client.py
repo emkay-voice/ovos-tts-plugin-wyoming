@@ -40,7 +40,10 @@ class Wyoming:
             head["data_length"] = len(body)
         if payload:
             head["payload_length"] = len(payload)
-        self.sock.sendall(json.dumps(head).encode() + b"\n" + body + payload)
+        try:
+            self.sock.sendall(json.dumps(head).encode() + b"\n" + body + payload)
+        except OSError as e:
+            raise WyomingError(f"the Wyoming server hung up: {e}") from e
 
     def _read(self, n: int) -> bytes:
         got = self.file.read(n)
@@ -63,6 +66,10 @@ class Wyoming:
             raise WyomingError(f"not a Wyoming server: {e}") from e
         except TimeoutError as e:
             raise WyomingError(f"no answer in {self.timeout:g} s") from e
+        except WyomingError:
+            raise
+        except OSError as e:  # reset, as by one that is still starting
+            raise WyomingError(f"the Wyoming server hung up: {e}") from e
 
     def events(self, last: str):
         """The events that come, up to and with the one called `last`."""
